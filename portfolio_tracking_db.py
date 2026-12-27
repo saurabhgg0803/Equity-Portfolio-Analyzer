@@ -12,32 +12,32 @@ metadata = MetaData()
 class Base(DeclarativeBase):
     pass
 
-# class Stock(Base):
-#     __tablename__ = "stocks"
+class Stock(Base):
+    __tablename__ = "stocks"
 
-#     symbol: Mapped[str] = mapped_column(String(10), primary_key=True)
-#     name: Mapped[str] = mapped_column(String(50))
-#     quantity: Mapped[float] = mapped_column(Float)
-#     avg_cost: Mapped[float] = mapped_column(Float)
+    symbol: Mapped[str] = mapped_column(String(10), primary_key=True)
+    name: Mapped[str] = mapped_column(String(50))
+    quantity: Mapped[float] = mapped_column(Float)
+    avg_cost: Mapped[float] = mapped_column(Float)
 
-#     def __repr__(self) -> str:
-#         return f"Stock(symbol={self.symbol!r}, name={self.name!r}, \
-#             quantity={self.quantity!r}, avg_cost={self.avg_cost!r})"
+    def __repr__(self) -> str:
+        return f"Stock(symbol={self.symbol!r}, name={self.name!r}, \
+            quantity={self.quantity!r}, avg_cost={self.avg_cost!r})"
 
 
-# class Benchmarking(Base):
-#     __tablename__ = "benchmarking"
+class Benchmarking(Base):
+    __tablename__ = "benchmarking"
 
-#     date: Mapped[str] = mapped_column(String(10), primary_key=True)
-#     nifty50_close: Mapped[float] = mapped_column(Float)
-#     portfolio_atcost: Mapped[float] = mapped_column(Float,nullable=True, default=0.0)
-#     portfolio_atmarket: Mapped[float] = mapped_column(Float,nullable=True, default=0.0)
-#     total_realised_gain: Mapped[float] = mapped_column(Float, nullable=True, default=0.0)
+    date: Mapped[str] = mapped_column(String(10), primary_key=True)
+    nifty50_close: Mapped[float] = mapped_column(Float)
+    portfolio_atcost: Mapped[float] = mapped_column(Float,nullable=True, default=0.0)
+    portfolio_atmarket: Mapped[float] = mapped_column(Float,nullable=True, default=0.0)
+    total_realised_gain: Mapped[float] = mapped_column(Float, nullable=True, default=0.0)
 
-#     def __repr__(self) -> str:
-#         return f"Benchmarking(date={self.date!r}, nifty50_close={self.nifty50_close!r}, \
-#             portfolio_atcost={self.portfolio_atcost!r}, portfolio_atmarket={self.portfolio_atmarket!r}, \
-#             total_realised_gain={self.total_realised_gain!r})"
+    def __repr__(self) -> str:
+        return f"Benchmarking(date={self.date!r}, nifty50_close={self.nifty50_close!r}, \
+            portfolio_atcost={self.portfolio_atcost!r}, portfolio_atmarket={self.portfolio_atmarket!r}, \
+            total_realised_gain={self.total_realised_gain!r})"
 
 
 class Daily_Transaction(Base):
@@ -57,7 +57,7 @@ class Daily_Transaction(Base):
 
 #Base.metadata.create_all(engine)
 
-Daily_Transaction.__table__.create(
-    bind=engine,
-    checkfirst=True
-)
+# Daily_Transaction.__table__.create(
+#     bind=engine,
+#     checkfirst=True
+# )
