@@ -1,6 +1,8 @@
 credentials.json
 token.json
 .venv/
-.venv
+.env
+.env.*
 trial.py
 __pycache__/
+*.pyc
