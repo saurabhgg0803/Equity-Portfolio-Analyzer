@@ -1,0 +1,27 @@
+$kind: http-request
+description: Recent bulk deals across all stocks, most recent first. Includes `symbol` and `company_name` in each row.
+url: "{{base_url}}/v1/deals/bulk?page=1&page_size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+  - key: buy_sell
+    value: ""
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Data items have symbol', function () {
+          var jsonData = pm.response.json();
+          if (jsonData.data.length > 0) {
+              pm.expect(jsonData.data[0]).to.have.property('symbol');
+          }
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: KALYANI (BSE) prices — ?exchange=BSE
+description: Sub-endpoints honour ?exchange= too — daily prices for the BSE Kalyani Cast-Tech listing rather than the NSE default.
+url: "{{base_url}}/v1/stocks/KALYANI/prices?exchange=BSE&page=1&page_size=10"
+method: GET
+queryParams:
+  exchange: BSE
+  page: "1"
+  page_size: "10"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has pagination', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('data');
+          pm.expect(jsonData).to.have.property('pagination');
+      });
+    language: text/javascript
+order: 4000

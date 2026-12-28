@@ -1,0 +1,5 @@
+$kind: http-request
+description: Trailing returns (1m/3m/6m/1y/3y/5y + since_inception) computed from the scheme's NAV series (CAGR for >=1y horizons). Always derived from the raw NAV, never precomputed.
+url: "{{base_url}}/v1/mf/schemes/120503/returns"
+method: GET
+order: 4000

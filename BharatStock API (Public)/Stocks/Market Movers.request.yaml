@@ -1,0 +1,15 @@
+$kind: http-request
+description: Top gainers, losers, or most-active-by-volume stocks for the most recent trading day with price data. `category` accepts gainers, losers, or active.
+url: "{{base_url}}/v1/movers?category=gainers&limit=20"
+method: GET
+queryParams:
+  category: gainers
+  limit: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 16000

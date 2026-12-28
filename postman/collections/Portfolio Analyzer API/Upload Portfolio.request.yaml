@@ -1,0 +1,6 @@
+$kind: http-request
+name: Upload Portfolio
+description: Loads portfolio data from Google Sheets and saves it to the SQLite database.
+url: '{{base_url}}/upload-portfolio'
+method: POST
+order: 6000

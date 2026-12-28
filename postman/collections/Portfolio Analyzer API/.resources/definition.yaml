@@ -1,0 +1,5 @@
+$kind: collection
+description: Flask Portfolio Analyzer API (main.py). Set `base_url` to your running Flask server.
+variables:
+  base_url: http://127.0.0.1:5000
+  api_key: TopSecretAPIKey

@@ -1,0 +1,3 @@
+$kind: collection
+description: "A few tickers belong to two DIFFERENT companies — one on NSE, the other on BSE. Example: KALYANI is Kalyani Commercials Limited on NSE and Kalyani Cast-Tech Limited on BSE. The plain /v1/stocks/{ticker} returns the NSE listing by default. Use the ?exchange= query param to pick the other listing, or address a specific listing directly by its ISIN in the path (globally unique). Both work on every /v1/stocks/{ticker}/... sub-endpoint."
+order: 11000

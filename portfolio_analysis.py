@@ -9,6 +9,11 @@ def plot_portfolio_performance(start_date, end_date, portfolio_price_history, be
     """
     import matplotlib.pyplot as plt
     import pandas as pd
+    from io import BytesIO
+    import matplotlib
+
+    #tells matplotlib NOT to create a new window for showing image
+    matplotlib.use("Agg")
 
     # Create a DataFrame for benchmarking data
     benchmark_df = pd.DataFrame(benchmarking_data)
@@ -36,8 +41,7 @@ def plot_portfolio_performance(start_date, end_date, portfolio_price_history, be
 
        
     # Plotting
-    import matplotlib.pyplot as plt
-
+    
     fig, ax1 = plt.subplots(figsize=(12, 6))
 
     # Create a secondary Y-axis
@@ -74,5 +78,12 @@ def plot_portfolio_performance(start_date, end_date, portfolio_price_history, be
     # Improve layout
     plt.tight_layout()
 
-    # Display chart
-    plt.show()
+    # Convert plot into an image
+    img = BytesIO()
+    fig.savefig(img, format="png")
+
+    # Close figure to release memory
+    plt.close(fig)
+
+    # return image to main
+    return img

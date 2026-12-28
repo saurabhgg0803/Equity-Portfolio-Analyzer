@@ -1,0 +1,28 @@
+$kind: http-request
+description: Point-in-time financials (Developer plan and above; other plans get 403). Returns only periods that had ended and whose results had been filed with the exchange on or before `as_of`. Periods with no known filing date are excluded unless `include_undated=true`. Figures are today's stored values for those periods, not as-originally-reported snapshots.
+url: "{{base_url}}/v1/stocks/{{ticker}}/financials?period_type=quarterly&as_of=2024-06-30&page=1&page_size=20"
+method: GET
+queryParams:
+  period_type: quarterly
+  as_of: 2024-06-30
+  page: "1"
+  page_size: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 on Developer+ plans, 403 otherwise', function () {
+          pm.expect([200, 403]).to.include(pm.response.code);
+      });
+
+      if (pm.response.code === 200) {
+          pm.test('Every period was filed on or before as_of', function () {
+              var rows = pm.response.json().data;
+              rows.forEach(function (r) {
+                  pm.expect(r.filed_date).to.be.a('string');
+                  pm.expect(r.filed_date <= '2024-06-30').to.be.true;
+                  pm.expect(r.period_end_date <= '2024-06-30').to.be.true;
+              });
+          });
+      }
+    language: text/javascript
+order: 10000

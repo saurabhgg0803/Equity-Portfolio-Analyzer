@@ -1,0 +1,11 @@
+$kind: http-request
+name: Delete Stock
+description: Delete a stock from the portfolio. Requires the API-KEY header.
+url: '{{base_url}}/delete-stock/:symbol'
+method: DELETE
+headers:
+  API-KEY: '{{api_key}}'
+pathVariables:
+  - key: symbol
+    value: TCS
+order: 5000

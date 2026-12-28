@@ -1,0 +1,14 @@
+$kind: http-request
+name: Update Stock
+description: Update stock quantity and average cost.
+url: '{{base_url}}/update-stock/:symbol?quantity=20&avg_cost=3600'
+method: PATCH
+queryParams:
+  - key: quantity
+    value: '20'
+  - key: avg_cost
+    value: '3600'
+pathVariables:
+  - key: symbol
+    value: TCS
+order: 4000

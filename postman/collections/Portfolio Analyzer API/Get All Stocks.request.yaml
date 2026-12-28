@@ -1,0 +1,6 @@
+$kind: http-request
+name: Get All Stocks
+description: Read ALL the stocks in the portfolio.
+url: '{{base_url}}/all'
+method: GET
+order: 1000

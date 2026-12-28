@@ -1,0 +1,5 @@
+$kind: http-request
+description: One scheme's identity plus its latest NAV (with as-of date). The path value is the AMFI scheme_code.
+url: "{{base_url}}/v1/mf/schemes/120503"
+method: GET
+order: 2000

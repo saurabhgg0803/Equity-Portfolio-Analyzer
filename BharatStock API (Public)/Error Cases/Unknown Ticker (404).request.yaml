@@ -1,0 +1,5 @@
+$kind: http-request
+description: Demonstrates the 404 response for an unknown ticker symbol.
+url: "{{base_url}}/v1/stocks/DOESNOTEXIST"
+method: GET
+order: 2000

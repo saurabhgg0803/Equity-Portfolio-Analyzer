@@ -1,0 +1,23 @@
+$kind: collection
+description: |-
+  Complete Postman collection for the BharatStock Indian Stock Data API.
+
+  Setup:
+  1. Set the `base_url` variable to your server (default: http://localhost:8000)
+  2. Run the 'Create API Key' request first — it auto-saves the key to the `api_key` variable
+  3. All other requests use that key automatically via the collection-level auth header
+
+  This is the public distribution of the collection, linked from the API reference page -- it omits the operator-only 'Admin' folder (key minting bypassing checkout, manual UPI payment confirmation) and the `admin_secret` variable, which are internal tooling gated by a server-side secret that customers have no legitimate use for. See postman/BharatStock_API.postman_collection.json in the repo for the full internal collection.
+variables:
+  base_url: https://bharatstockapi.com
+  api_key: ""
+  ticker: RELIANCE
+  index_name: NIFTY 50
+auth:
+  - id: ef4dea57-5a90-4067-aac9-1cd63b9e5a70
+    type: apikey
+    name: apikey auth
+    credentials:
+      key: X-API-Key
+      value: "{{api_key}}"
+      in: header

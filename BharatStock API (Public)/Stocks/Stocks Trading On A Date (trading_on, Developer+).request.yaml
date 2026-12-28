@@ -1,0 +1,38 @@
+$kind: http-request
+description: "Developer plan and above. Every company that was trading on the date (first trade on or before it, last trade on or after it), listed and delisted together: the universe for a backtest on that day. Dates from 2015-01-01. Enable status=delisted for the ones that have since delisted. Pair with financials as_of for the figures known on the same date."
+url: "{{base_url}}/v1/stocks?page=1&page_size=50&trading_on=2018-03-15"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "50"
+  - key: trading_on
+    value: 2018-03-15
+  - key: status
+    value: delisted
+    disabled: true
+  - key: sector
+    value: ""
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200 (403 on plans below Developer)', function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 403]);
+      });
+
+      pm.test('Every row was trading on the date', function () {
+          if (pm.response.code !== 200) { return; }
+          var day = pm.request.url.query.get('trading_on');
+          pm.response.json().data.forEach(function (s) {
+              if (s.last_trading_date) { pm.expect(s.last_trading_date >= day).to.be.true; }
+          });
+      });
+
+      pm.test('403 names the required plan', function () {
+          if (pm.response.code !== 403) { return; }
+          pm.expect(pm.response.json().detail.required_plan).to.eql('developer');
+      });
+    language: text/javascript
+order: 4000

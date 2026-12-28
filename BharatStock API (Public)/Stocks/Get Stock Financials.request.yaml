@@ -1,0 +1,22 @@
+$kind: http-request
+description: Quarterly or annual P&L data. Full breakdown includes revenue, expense line items, operating profit/EBITDA (derived), tax breakdown, net profit with minority-interest split, EPS (basic + diluted), capital structure, and segment-wise revenue/results. Change `period_type` to 'annual' for full-year results.
+url: "{{base_url}}/v1/stocks/{{ticker}}/financials?period_type=quarterly&page=1&page_size=20"
+method: GET
+queryParams:
+  period_type: quarterly
+  page: "1"
+  page_size: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated financial data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          pm.expect(jsonData.pagination).to.have.property('total_items');
+      });
+    language: text/javascript
+order: 9000

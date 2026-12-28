@@ -1,0 +1,9 @@
+$kind: http-request
+description: Daily NAV history for one scheme, most recent first. Free-tier keys are limited to a recent window; paid keys get the full archive.
+url: "{{base_url}}/v1/mf/schemes/120503/nav?from=2024-01-01&to=2026-12-31&limit=400"
+method: GET
+queryParams:
+  from: 2024-01-01
+  to: 2026-12-31
+  limit: "400"
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+name: Add Stock
+description: Add a new stock to the portfolio.
+url: '{{base_url}}/add?symbol=TCS&name=Tata Consultancy Services&quantity=10&avg_cost=3500'
+method: POST
+queryParams:
+  - key: symbol
+    value: TCS
+  - key: name
+    value: Tata Consultancy Services
+  - key: quantity
+    value: '10'
+  - key: avg_cost
+    value: '3500'
+order: 3000

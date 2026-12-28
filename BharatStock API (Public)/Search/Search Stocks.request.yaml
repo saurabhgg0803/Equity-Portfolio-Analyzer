@@ -1,0 +1,8 @@
+$kind: http-request
+description: Fuzzy search across ticker symbols and company names. Exact symbol matches rank first.
+url: "{{base_url}}/v1/search?q=reliance&limit=10"
+method: GET
+queryParams:
+  q: reliance
+  limit: "10"
+order: 1000

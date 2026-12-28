@@ -1,0 +1,30 @@
+$kind: http-request
+description: "Momentum screen: stocks within 5% of their 52-week high AND with >5% return in the last month, sorted by 1-year return."
+url: "{{base_url}}/v1/screener?filter=distance_from_52w_high_pct.lt.5&filter=return_1m.gt.5&sort_by=return_1y&sort_order=desc&page=1&page_size=50"
+method: GET
+queryParams:
+  - key: filter
+    value: distance_from_52w_high_pct.lt.5
+  - key: filter
+    value: return_1m.gt.5
+  - key: sort_by
+    value: return_1y
+  - key: sort_order
+    value: desc
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "50"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,26 @@
+$kind: http-request
+description: Bulk deals for a ticker — large trades where one client traded >0.5% of listed equity in a single day. Enable `buy_sell` to filter by BUY or SELL only.
+url: "{{base_url}}/v1/stocks/{{ticker}}/bulk-deals?page=1&page_size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+  - key: buy_sell
+    value: BUY
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has pagination', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('data');
+          pm.expect(jsonData).to.have.property('pagination');
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,54 @@
+$kind: http-request
+description: "Demonstrates combining many filters at once: mid-to-large cap, reasonable PE (5-25), high profitability (ROE/ROCE >12%), growing (revenue+profit >10% YoY), positive 1Y return, high promoter holding (>40%), dividend paying (>1% yield). Unlikely to match many stocks but shows the full filter API surface."
+url: "{{base_url}}/v1/screener?filter=pe_ratio.lt.25&filter=pe_ratio.gt.5&filter=pb_ratio.lt.5&filter=market_cap.gt.5000&filter=roe.gt.12&filter=roce.gt.12&filter=operating_margin.gt.10&filter=net_margin.gt.5&filter=revenue_growth_yoy.gt.10&filter=profit_growth_yoy.gt.10&filter=return_1y.gt.0&filter=promoter_holding.gt.40&filter=dividend_yield.gt.1&sort_by=market_cap&sort_order=desc&page=1&page_size=20"
+method: GET
+queryParams:
+  - key: filter
+    value: pe_ratio.lt.25
+  - key: filter
+    value: pe_ratio.gt.5
+  - key: filter
+    value: pb_ratio.lt.5
+  - key: filter
+    value: market_cap.gt.5000
+  - key: filter
+    value: roe.gt.12
+  - key: filter
+    value: roce.gt.12
+  - key: filter
+    value: operating_margin.gt.10
+  - key: filter
+    value: net_margin.gt.5
+  - key: filter
+    value: revenue_growth_yoy.gt.10
+  - key: filter
+    value: profit_growth_yoy.gt.10
+  - key: filter
+    value: return_1y.gt.0
+  - key: filter
+    value: promoter_holding.gt.40
+  - key: filter
+    value: dividend_yield.gt.1
+  - key: sort_by
+    value: market_cap
+  - key: sort_order
+    value: desc
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          pm.expect(jsonData.pagination).to.have.property('total_items');
+          pm.expect(jsonData.pagination).to.have.property('total_pages');
+      });
+    language: text/javascript
+order: 5000

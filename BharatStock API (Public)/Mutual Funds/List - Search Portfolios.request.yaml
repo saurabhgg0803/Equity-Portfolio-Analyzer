@@ -1,0 +1,18 @@
+$kind: http-request
+name: List / Search Portfolios
+description: List/search the schemes we hold monthly portfolio data for (scheme discovery). Keyed by the holdings scheme-NAME string, not the AMFI scheme_code. The inverse of /v1/stocks/{ticker}/mf-holdings.
+url: "{{base_url}}/v1/mf/portfolios?q=flexi&limit=50"
+method: GET
+queryParams:
+  - key: q
+    value: flexi
+    description: Substring match on scheme name.
+  - key: fund_house
+    value: ""
+    disabled: true
+    description: Filter by fund house (substring).
+  - key: limit
+    value: "50"
+  - key: offset
+    value: "0"
+order: 5000

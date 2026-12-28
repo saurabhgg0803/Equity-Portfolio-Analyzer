@@ -1,0 +1,13 @@
+$kind: http-request
+description: Recent block deals across all stocks, most recent first.
+url: "{{base_url}}/v1/deals/block?page=1&page_size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+  - key: buy_sell
+    value: ""
+    disabled: true
+order: 5000

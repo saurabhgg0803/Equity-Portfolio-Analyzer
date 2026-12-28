@@ -1,0 +1,31 @@
+$kind: http-request
+description: Insider / promoter (SEBI PIT) disclosures for a ticker. Enable `promoters_only=true` for promoter/promoter-group only, or `transaction_type=acquisition|disposal` to filter.
+url: "{{base_url}}/v1/stocks/{{ticker}}/insider-trades?page=1&page_size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+  - key: transaction_type
+    value: acquisition
+    disabled: true
+  - key: promoters_only
+    value: "true"
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Data items have acquirer_name', function () {
+          var jsonData = pm.response.json();
+          if (jsonData.data.length > 0) {
+              pm.expect(jsonData.data[0]).to.have.property('acquirer_name');
+              pm.expect(jsonData.data[0]).to.have.property('transaction_type');
+          }
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,40 @@
+$kind: http-request
+description: Only companies that are no longer listed, most recently traded first. Each row has last_trading_date (its last trading day) and delisting_date (the formal delisting date, null when not published). status=listed returns listed companies only. status overrides active_only when both are given.
+url: "{{base_url}}/v1/stocks?page=1&page_size=10&status=delisted"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "10"
+  - key: status
+    value: delisted
+  - key: q
+    value: ""
+    disabled: true
+  - key: sector
+    value: ""
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Every row is delisted with a last_trading_date', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          jsonData.data.forEach(function (s) {
+              pm.expect(s.is_active).to.eql(false);
+              pm.expect(s.last_trading_date).to.be.a('string');
+              pm.expect(s).to.have.property('delisting_date');
+          });
+      });
+
+      pm.test('Newest last trade first', function () {
+          var d = pm.response.json().data.map(function (s) { return s.last_trading_date; });
+          for (var i = 1; i < d.length; i++) { pm.expect(d[i - 1] >= d[i]).to.be.true; }
+      });
+    language: text/javascript
+order: 3000

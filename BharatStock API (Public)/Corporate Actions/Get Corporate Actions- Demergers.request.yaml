@@ -1,0 +1,25 @@
+$kind: http-request
+name: "Get Corporate Actions: Demergers"
+description: "Demergers and spin-offs for a ticker (VEDL: the oil and gas demerger, ex-date 2026-04-30). action_type=demerger. Each row gives the ex-date, record date and the filed description in subject; swap ratios and counterparties are not included."
+url: "{{base_url}}/v1/stocks/VEDL/corporate-actions?action_type=demerger&page=1&page_size=20"
+method: GET
+queryParams:
+  action_type: demerger
+  page: "1"
+  page_size: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Every row has the requested action_type', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          jsonData.data.forEach(function (row) {
+              pm.expect(row.action_type).to.eql('demerger');
+          });
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Sector-specific screen: IT sector stocks with operating margin > 20%, sorted by market cap."
+url: "{{base_url}}/v1/screener?filter=operating_margin.gt.20&sector=Information+Technology&sort_by=market_cap&page=1&page_size=50"
+method: GET
+queryParams:
+  filter: operating_margin.gt.20
+  sector: Information Technology
+  sort_by: market_cap
+  page: "1"
+  page_size: "50"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+      });
+    language: text/javascript
+order: 4000

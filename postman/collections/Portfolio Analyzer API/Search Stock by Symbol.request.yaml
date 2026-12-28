@@ -1,0 +1,9 @@
+$kind: http-request
+name: Search Stock by Symbol
+description: Search for a specific stock by symbol.
+url: '{{base_url}}/search?symbol=RELIANCE'
+method: GET
+queryParams:
+  - key: symbol
+    value: RELIANCE
+order: 2000

@@ -1,0 +1,30 @@
+$kind: http-request
+description: "Growth screen: stocks with ROE > 15% AND revenue growth > 20% YoY, sorted by ROE descending."
+url: "{{base_url}}/v1/screener?filter=roe.gt.15&filter=revenue_growth_yoy.gt.20&sort_by=roe&sort_order=desc&page=1&page_size=50"
+method: GET
+queryParams:
+  - key: filter
+    value: roe.gt.15
+  - key: filter
+    value: revenue_growth_yoy.gt.20
+  - key: sort_by
+    value: roe
+  - key: sort_order
+    value: desc
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "50"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+      });
+    language: text/javascript
+order: 2000

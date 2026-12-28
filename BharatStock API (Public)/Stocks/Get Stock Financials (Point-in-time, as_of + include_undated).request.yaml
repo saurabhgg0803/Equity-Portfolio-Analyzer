@@ -1,0 +1,28 @@
+$kind: http-request
+description: Same point-in-time view as the previous request (Developer plan and above; other plans get 403), but `include_undated=true` also returns periods whose filing date is unknown (`filed_date` null). Those periods cannot be proven to have been public by `as_of`, so they are excluded by default. A period that had not ended by `as_of` is never returned. `include_undated` is ignored without `as_of`.
+url: "{{base_url}}/v1/stocks/{{ticker}}/financials?period_type=quarterly&as_of=2024-06-30&include_undated=true&page=1&page_size=20"
+method: GET
+queryParams:
+  period_type: quarterly
+  as_of: 2024-06-30
+  include_undated: "true"
+  page: "1"
+  page_size: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 on Developer+ plans, 403 otherwise', function () {
+          pm.expect([200, 403]).to.include(pm.response.code);
+      });
+
+      if (pm.response.code === 200) {
+          pm.test('Periods ended by as_of; filed_date is on/before as_of or unknown', function () {
+              var rows = pm.response.json().data;
+              rows.forEach(function (r) {
+                  pm.expect(r.period_end_date <= '2024-06-30').to.be.true;
+                  if (r.filed_date !== null) { pm.expect(r.filed_date <= '2024-06-30').to.be.true; }
+              });
+          });
+      }
+    language: text/javascript
+order: 11000

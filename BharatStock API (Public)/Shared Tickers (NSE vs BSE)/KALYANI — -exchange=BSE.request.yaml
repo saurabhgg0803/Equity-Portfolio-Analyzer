@@ -1,0 +1,21 @@
+$kind: http-request
+name: KALYANI — ?exchange=BSE
+description: "Disambiguate a shared ticker by exchange: returns the BSE company (Kalyani Cast-Tech Limited). Pass NSE or BSE. The ?exchange= param works on every /v1/stocks/{ticker}/... sub-endpoint too (prices, financials, corporate-actions, ratios, shareholding, mf-holdings, technical-indicators)."
+url: "{{base_url}}/v1/stocks/KALYANI?exchange=BSE"
+method: GET
+queryParams:
+  exchange: BSE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('exchange=BSE returns the BSE company', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.symbol).to.eql('KALYANI');
+          pm.expect(jsonData.exchange).to.eql('BSE');
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,15 @@
+$kind: http-request
+name: FII/DII Daily Activity
+description: Daily FII/DII aggregate cash market activity (buy/sell/net in ₹ Crores). Returns up to 30 days by default. Pass latest=true to get just the single most recent day (ignores from/to/limit).
+url: "{{base_url}}/v1/market/fii-dii?from=2026-08-01&to=2026-08-17"
+method: GET
+queryParams:
+  - key: from
+    value: 2026-08-01
+  - key: to
+    value: 2026-08-17
+  - key: latest
+    value: "true"
+    disabled: true
+    description: If true, return only the single most recent day (ignores from/to/limit).
+order: 1000

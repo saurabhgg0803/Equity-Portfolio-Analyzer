@@ -1,0 +1,7 @@
+$kind: http-request
+description: Demonstrates the 401 response when no X-API-Key header is provided.
+url: "{{base_url}}/v1/stocks"
+method: GET
+auth:
+  type: noauth
+order: 1000

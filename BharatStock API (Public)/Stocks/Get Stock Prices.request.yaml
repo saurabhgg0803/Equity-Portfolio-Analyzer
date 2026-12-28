@@ -1,0 +1,40 @@
+$kind: http-request
+description: Historical daily OHLCV prices for a ticker. Enable `from` and `to` query params to filter by date range. Each row also includes `adjusted_close` and `adjustment_factor` -- close scaled down for any bonus/split that happened after that date, so prices are comparable across the whole history.
+url: "{{base_url}}/v1/stocks/{{ticker}}/prices?page=1&page_size=50"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "50"
+  - key: from
+    value: 2025-08-01
+    disabled: true
+  - key: to
+    value: 2025-08-10
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated price data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          pm.expect(jsonData.pagination.total_items).to.be.a('number');
+      });
+
+      pm.test('Price rows have expected fields', function () {
+          var jsonData = pm.response.json();
+          if (jsonData.data.length > 0) {
+              var row = jsonData.data[0];
+              pm.expect(row).to.have.property('trade_date');
+              pm.expect(row).to.have.property('open');
+              pm.expect(row).to.have.property('close');
+              pm.expect(row).to.have.property('volume');
+          }
+      });
+    language: text/javascript
+order: 8000

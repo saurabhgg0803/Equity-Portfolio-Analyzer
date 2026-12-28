@@ -1,0 +1,28 @@
+$kind: http-request
+description: "The full universe: listed AND delisted companies together (use this for a survivorship-free backtest; use status=delisted for delisted only). A delisted company has is_active false and last_trading_date set to its last trading day (null for listed companies). Fetch its prices and financials by ISIN when its old ticker is now used by a listed company."
+url: "{{base_url}}/v1/stocks?page=1&page_size=10&active_only=false"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "10"
+  - key: active_only
+    value: "false"
+  - key: q
+    value: ""
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Every row carries last_trading_date', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          jsonData.data.forEach(function (s) { pm.expect(s).to.have.property('last_trading_date'); });
+      });
+    language: text/javascript
+order: 2000

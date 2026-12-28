@@ -1,0 +1,13 @@
+$kind: http-request
+description: "One scheme's full portfolio for a month (every instrument it holds) with month-over-month quantity change. The path value is the holdings scheme_name string exactly as returned by /v1/mf/portfolios, not the AMFI scheme_code. Each row carries instrument_type (EQUITY, FOREIGN_EQUITY, DEBT, MONEY_MARKET, CASH, MUTUAL_FUND_UNIT, DERIVATIVE, OTHER); non-equity/foreign rows have symbol null and are identified by company_name + isin (some cash/derivative lines have no isin). The response envelope includes coverage_pct: the total % of AUM captured for that scheme/month. Holdings now span every instrument class, so for a recent month of a covered scheme coverage_pct is ~100. Unknown scheme name returns 200 with empty data and coverage_pct null. Free-tier keys limited to recent history."
+url: "{{base_url}}/v1/mf/portfolios/Axis%20Flexi%20Cap%20Fund/holdings?month=2026-08&page=1&page_size=50"
+method: GET
+queryParams:
+  - key: month
+    value: 2026-08
+    description: Portfolio month YYYY-MM. Latest if omitted.
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "50"
+order: 6000

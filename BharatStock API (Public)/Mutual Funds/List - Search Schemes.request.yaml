@@ -1,0 +1,32 @@
+$kind: http-request
+name: List / Search Schemes
+description: List/search mutual-fund schemes across all AMCs (the industry-wide AMFI NAV dataset, keyed by AMFI scheme_code = a scheme/plan/option variant). Paginated.
+url: "{{base_url}}/v1/mf/schemes?category=Flexi Cap&plan=Direct&option=Growth&limit=50"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+    description: Substring match on scheme name.
+  - key: amc
+    value: ""
+    disabled: true
+    description: Filter by AMC name (substring).
+  - key: category
+    value: Flexi Cap
+    description: AMFI category substring, e.g. 'Flexi Cap'.
+  - key: plan
+    value: Direct
+    description: "'Direct' or 'Regular'."
+  - key: option
+    value: Growth
+    description: "'Growth' or 'IDCW'."
+  - key: isin
+    value: ""
+    disabled: true
+    description: Exact match on either ISIN.
+  - key: limit
+    value: "50"
+  - key: offset
+    value: "0"
+order: 1000

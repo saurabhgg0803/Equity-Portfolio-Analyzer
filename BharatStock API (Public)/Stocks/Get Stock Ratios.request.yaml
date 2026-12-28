@@ -1,0 +1,19 @@
+$kind: http-request
+description: Valuation/profitability ratios for a ticker (P/E, P/B, ROE, ROCE, dividend yield, market cap, book value, 52-week high/low). Computed on read from the latest price and the latest annual financial statement (falls back to the latest quarterly filing if no annual data exists yet).
+url: "{{base_url}}/v1/stocks/{{ticker}}/ratios"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has ratio fields', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('pe_ratio');
+          pm.expect(jsonData).to.have.property('pb_ratio');
+          pm.expect(jsonData).to.have.property('roe');
+      });
+    language: text/javascript
+order: 12000

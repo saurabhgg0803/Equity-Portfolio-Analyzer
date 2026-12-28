@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 6cd6cac9-790a-4f0e-b8e9-f37d962ac01f
+
+localResources:
+  collections:
+    - ../BharatStock API (Public)

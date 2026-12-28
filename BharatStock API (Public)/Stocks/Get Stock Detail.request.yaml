@@ -1,0 +1,24 @@
+$kind: http-request
+description: Get full company info + latest EOD price for a ticker. Change the `ticker` variable or replace {{ticker}} with any NSE symbol.
+url: "{{base_url}}/v1/stocks/{{ticker}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has stock fields', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('symbol');
+          pm.expect(jsonData).to.have.property('isin');
+          pm.expect(jsonData).to.have.property('company_name');
+      });
+
+      pm.test('Has latest_price or null', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('latest_price');
+      });
+    language: text/javascript
+order: 7000

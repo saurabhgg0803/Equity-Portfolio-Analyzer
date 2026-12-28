@@ -1,0 +1,16 @@
+$kind: http-request
+description: Stocks whose price moved by at least `min_change_pct` percent versus the previous close, on the most recent trading day with price data.
+url: "{{base_url}}/v1/price-shockers?min_change_pct=5&direction=both&limit=50"
+method: GET
+queryParams:
+  min_change_pct: "5"
+  direction: both
+  limit: "50"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 17000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: Screen stocks by pre-computed metrics. This example finds large-cap (>10,000 Cr) stocks with P/E below 15. All filter params are optional and can be combined freely. market_cap values are in Crores.
+url: "{{base_url}}/v1/screener?filter=pe_ratio.lt.15&filter=market_cap.gt.10000&page=1&page_size=20"
+method: GET
+queryParams:
+  - key: filter
+    value: pe_ratio.lt.15
+  - key: filter
+    value: market_cap.gt.10000
+  - key: page
+    value: "1"
+  - key: page_size
+    value: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Response has paginated data', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          pm.expect(jsonData.pagination).to.have.property('total_items');
+      });
+
+      pm.test('Rows have screener fields', function () {
+          var jsonData = pm.response.json();
+          if (jsonData.data.length > 0) {
+              var row = jsonData.data[0];
+              pm.expect(row).to.have.property('symbol');
+              pm.expect(row).to.have.property('pe_ratio');
+              pm.expect(row).to.have.property('market_cap');
+              pm.expect(row).to.have.property('roe');
+              pm.expect(row).to.have.property('return_1y');
+          }
+      });
+    language: text/javascript
+order: 1000
